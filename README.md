@@ -32,7 +32,7 @@ Le projet couvre toute la chaîne :
 | `api/model.joblib` | Modèle retenu et seuil de décision, exportés par le notebook de modélisation |
 | `api/clients.csv` | Échantillon de 1000 nouveaux clients avec leurs variables préparées |
 | `tests/test_api.py` | Tests unitaires de l'API (pytest) |
-| `.github/workflows/tests_et_deploiement.yml` | Tests automatiques à chaque envoi de code (GitHub Actions) |
+| `.github/workflows/tests_et_deploiement.yml` | Tests automatiques à chaque envoi de code, puis déploiement de l'API sur Render (GitHub Actions) |
 | `requirements.txt` | Packages nécessaires à l'API et à ses tests |
 
 Les données (dossier `Sources/`), l'environnement Python et le suivi MLflow ne sont pas dans le dépôt.
@@ -64,6 +64,18 @@ python -m mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
 puis ouvrir http://127.0.0.1:5000
+
+### API en ligne
+
+L'API est déployée sur Render : https://projet-07.onrender.com
+
+Documentation et test dans le navigateur : https://projet-07.onrender.com/docs
+
+Exemple de scoring d'un client : https://projet-07.onrender.com/predict/208550
+
+L'hébergement est gratuit : l'API se met en veille quand elle ne sert pas, le premier appel peut prendre environ une minute.
+
+À chaque envoi de code sur la branche `main`, GitHub Actions exécute les tests unitaires. S'ils réussissent, l'API est redéployée sur Render.
 
 ### API en local
 

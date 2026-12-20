@@ -1,7 +1,9 @@
-# Intégration continue
-# À chaque envoi de code sur la branche main, les tests unitaires de l'API sont exécutés avec pytest
+# Intégration et déploiement continus
+# À chaque envoi de code sur la branche main :
+#   1. les tests unitaires de l'API sont exécutés avec pytest ;
+#   2. si les tests réussissent, l'API est déployée sur Render.
 
-name: Tests de l'API
+name: Tests et déploiement de l'API
 
 on:
   push:
@@ -24,3 +26,14 @@ jobs:
 
       - name: Tests unitaires
         run: python -m pytest -v
+
+  deploiement:
+    # Le déploiement ne démarre que si les tests ont réussi
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déploiement sur Render
+        # L'adresse de déploiement fournie par Render est confidentielle : elle est enregistrée dans les secrets du dépôt
+        env:
+          deploy_url: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: curl --fail "$deploy_url"
