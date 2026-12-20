@@ -1,0 +1,23 @@
+# Environnement Python du projet
+env_Project07/
+
+# Données (trop volumineuses pour GitHub)
+Sources/
+
+# Suivi MLflow (base locale et modèles enregistrés)
+mlflow.db
+mlruns/
+
+# Graphiques et tableaux produits par les notebooks
+resultats/
+
+# Livrables préparés pour le dépôt sur la plateforme
+Livrables/
+
+# Sujet du projet
+Projet 7 - Sujet.pdf
+
+# Fichiers temporaires
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/

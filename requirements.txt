@@ -1,0 +1,11 @@
+# Packages nécessaires à l'API et à ses tests
+# (installés par Render pour la mise en ligne et par GitHub Actions pour les tests)
+fastapi==0.168.3
+uvicorn==0.58.0
+pandas==2.3.3
+numpy==2.4.6
+scikit-learn==1.9.1
+lightgbm==4.7.0
+joblib==1.6.0
+httpx==0.29.0
+pytest==9.2.0
