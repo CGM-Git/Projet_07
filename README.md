@@ -37,6 +37,8 @@ Le projet couvre toute la chaîne :
 
 Les données (dossier `Sources/`), l'environnement Python et le suivi MLflow ne sont pas dans le dépôt.
 
+Les notebooks écrivent leurs graphiques, leurs tableaux de résultats et le tableau HTML d'evidently dans le dossier `notebooks/resultats/`, qui n'est pas dans le dépôt non plus.
+
 ## Installation
 
 Python 3.11.
